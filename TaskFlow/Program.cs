@@ -1,7 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using TaskFlow.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+
+builder.Services.AddDbContext<TaskFlowContext>(options =>
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("TaskFlowConnection")));
 
 var app = builder.Build();
 
