@@ -1,0 +1,26 @@
+﻿@page
+@model TaskFlow.Pages.CriarTarefaModel
+
+@{
+    ViewData["Title"] = "Criar Tarefa";
+}
+
+<h1>Criar Nova Tarefa</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" id="titulo" name="Titulo"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição</label>
+        <textarea id="descricao" name="Descricao"
+                  class="form-control" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Salvar Tarefa
+    </button>
+</form>
