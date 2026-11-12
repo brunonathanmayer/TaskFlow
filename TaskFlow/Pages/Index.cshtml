@@ -24,6 +24,7 @@ else
                 <th>Descrição</th>
                 <th>Data de Criação</th>
                 <th>Status</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -42,6 +43,43 @@ else
                         {
                             <span class="badge bg-warning text-dark">Pendente</span>
                         }
+                    </td>
+
+                    <td>
+                        <form method="post" asp-page-handler="AlterarStatus">
+                            <input type="hidden" name="id" value="@tarefa.Id" />
+
+                            @if (tarefa.Concluida)
+                            {
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                    Marcar como Pendente
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Concluir
+                                </button>
+                            }
+                        </form>
+
+                        <form method="post"
+                              asp-page-handler="Excluir"
+                              onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');"
+                              class="mt-2">
+
+                            <input type="hidden" name="id" value="@tarefa.Id" />
+
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Excluir
+                            </button>
+                        </form>
+                        
+                        <a asp-page="/EditarTarefa"
+                           asp-route-id="@tarefa.Id"
+                           class="btn btn-outline-primary btn-sm mt-2">
+                            Editar
+                        </a>
                     </td>
                 </tr>
             }

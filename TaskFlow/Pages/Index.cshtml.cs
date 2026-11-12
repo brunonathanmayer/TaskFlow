@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Data;
@@ -23,5 +24,44 @@ namespace TaskFlow.Pages
                 .OrderByDescending(t => t.DataCriacao)
                 .ToListAsync();
         }
+
+        public async Task<IActionResult> OnPostAlterarStatusAsync(int id)
+        {
+            var tarefa = await _context.Tarefas.FindAsync(id);
+
+            if (tarefa == null)
+            {
+                return NotFound();
+            }
+
+            if (tarefa.Concluida)
+            {
+                tarefa.MarcarComoPendente();
+            }
+            else
+            {
+                tarefa.MarcarComoConcluida();
+            }
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostExcluirAsync(int id)
+        {
+            var tarefa = await _context.Tarefas.FindAsync(id);
+
+            if (tarefa == null)
+            {
+                return NotFound();
+            }
+
+            _context.Tarefas.Remove(tarefa);
+            await _context.SaveChangesAsync();
+
+            return RedirectToPage();
+        }
+
     }
 }
