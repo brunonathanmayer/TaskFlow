@@ -16,16 +16,35 @@ namespace TaskFlow.Pages
         }
 
         public List<Tarefa> Tarefas { get; set; } = new();
+        public string Filtro { get; set; } = "todas";
 
-        public async Task OnGetAsync()
+
+        public async Task OnGetAsync(string? filtro)
         {
-            Tarefas = await _context.Tarefas
-                .AsNoTracking()
+            Filtro = filtro?.ToLowerInvariant() ?? "todas";
+
+            var consulta = _context.Tarefas.AsNoTracking();
+
+            if (Filtro == "pendentes")
+            {
+                consulta = consulta.Where(t => !t.Concluida);
+            }
+            else if (Filtro == "concluidas")
+            {
+                consulta = consulta.Where(t => t.Concluida);
+            }
+            else
+            {
+                Filtro = "todas";
+            }
+
+            Tarefas = await consulta
                 .OrderByDescending(t => t.DataCriacao)
                 .ToListAsync();
         }
 
-        public async Task<IActionResult> OnPostAlterarStatusAsync(int id)
+
+        public async Task<IActionResult> OnPostAlterarStatusAsync(int id, string? filtro)
         {
             var tarefa = await _context.Tarefas.FindAsync(id);
 
@@ -45,10 +64,10 @@ namespace TaskFlow.Pages
 
             await _context.SaveChangesAsync();
 
-            return RedirectToPage();
+            return RedirectToPage(new { filtro });
         }
 
-        public async Task<IActionResult> OnPostExcluirAsync(int id)
+        public async Task<IActionResult> OnPostExcluirAsync(int id, string? filtro)
         {
             var tarefa = await _context.Tarefas.FindAsync(id);
 
@@ -60,7 +79,7 @@ namespace TaskFlow.Pages
             _context.Tarefas.Remove(tarefa);
             await _context.SaveChangesAsync();
 
-            return RedirectToPage();
+            return RedirectToPage(new { filtro });
         }
 
     }

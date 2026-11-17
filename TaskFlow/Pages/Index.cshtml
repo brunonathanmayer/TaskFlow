@@ -11,10 +11,44 @@
     + Nova Tarefa
 </a>
 
+<div class="mb-4">
+    <span class="me-2 fw-semibold">Filtrar tarefas:</span>
+
+    <a asp-page="/Index"
+       asp-route-filtro="todas"
+       class="btn btn-sm @(Model.Filtro == "todas" ? "btn-primary" : "btn-outline-primary")">
+        Todas
+    </a>
+
+    <a asp-page="/Index"
+       asp-route-filtro="pendentes"
+       class="btn btn-sm @(Model.Filtro == "pendentes" ? "btn-primary" : "btn-outline-primary")">
+        Pendentes
+    </a>
+
+    <a asp-page="/Index"
+       asp-route-filtro="concluidas"
+       class="btn btn-sm @(Model.Filtro == "concluidas" ? "btn-primary" : "btn-outline-primary")">
+        Concluídas
+    </a>
+</div>
+
 @if (Model.Tarefas.Count == 0)
 {
-    <p>Você ainda não cadastrou nenhuma tarefa.</p>
+    if (Model.Filtro == "pendentes")
+    {
+        <p>Nenhuma tarefa pendente encontrada.</p>
+    }
+    else if (Model.Filtro == "concluidas")
+    {
+        <p>Nenhuma tarefa concluída encontrada.</p>
+    }
+    else
+    {
+        <p>Você ainda não cadastrou nenhuma tarefa.</p>
+    }
 }
+
 else
 {
     <table class="table table-striped">
@@ -46,7 +80,11 @@ else
                     </td>
 
                     <td>
-                        <form method="post" asp-page-handler="AlterarStatus">
+
+                        <form method="post"
+                              asp-page-handler="AlterarStatus"
+                              asp-route-filtro="@Model.Filtro">
+
                             <input type="hidden" name="id" value="@tarefa.Id" />
 
                             @if (tarefa.Concluida)
@@ -65,6 +103,7 @@ else
 
                         <form method="post"
                               asp-page-handler="Excluir"
+                              asp-route-filtro="@Model.Filtro"
                               onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');"
                               class="mt-2">
 
