@@ -14,7 +14,12 @@
         <label asp-for="Tarefa.Titulo" class="form-label">
             Título
         </label>
-        <input asp-for="Tarefa.Titulo" class="form-control" required />
+        <input asp-for="Tarefa.Titulo"
+               class="form-control"
+               maxlength="150"
+               required />
+        <span asp-validation-for="Tarefa.Titulo"
+              class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -22,7 +27,11 @@
             Descrição
         </label>
         <textarea asp-for="Tarefa.Descricao"
-                  class="form-control" rows="4"></textarea>
+                  class="form-control"
+                  maxlength="1000"
+                  rows="4"></textarea>
+        <span asp-validation-for="Tarefa.Descricao"
+              class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">

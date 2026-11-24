@@ -10,14 +10,26 @@
 <form method="post">
     <div class="mb-3">
         <label for="titulo" class="form-label">Título</label>
-        <input type="text" id="titulo" name="Titulo"
-               class="form-control" required />
+        <input type="text"
+               id="titulo"
+               name="Titulo"
+               value="@Model.Titulo"
+               class="form-control"
+               maxlength="150"
+               required />
+        <span asp-validation-for="Titulo"
+              class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label for="descricao" class="form-label">Descrição</label>
-        <textarea id="descricao" name="Descricao"
-                  class="form-control" rows="4"></textarea>
+        <textarea id="descricao"
+                  name="Descricao"
+                  class="form-control"
+                  maxlength="1000"
+                  rows="4">@Model.Descricao</textarea>
+        <span asp-validation-for="Descricao"
+              class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">

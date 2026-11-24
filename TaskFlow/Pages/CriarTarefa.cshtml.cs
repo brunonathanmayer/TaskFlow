@@ -27,9 +27,32 @@ namespace TaskFlow.Pages
 
         public async Task<IActionResult> OnPostAsync()
         {
+
             if (string.IsNullOrWhiteSpace(Titulo))
             {
-                ModelState.AddModelError("Titulo", "O título é obrigatório.");
+                ModelState.AddModelError(
+                    "Titulo",
+                    "O título é obrigatório."
+                );
+                return Page();
+            }
+
+            if (Titulo.Length > Tarefa.TamanhoMaximoTitulo)
+            {
+                ModelState.AddModelError(
+                    "Titulo",
+                    $"O título deve ter no máximo {Tarefa.TamanhoMaximoTitulo} caracteres."
+                );
+                return Page();
+            }
+
+            if (Descricao != null &&
+                Descricao.Length > Tarefa.TamanhoMaximoDescricao)
+            {
+                ModelState.AddModelError(
+                    "Descricao",
+                    $"A descrição deve ter no máximo {Tarefa.TamanhoMaximoDescricao} caracteres."
+                );
                 return Page();
             }
 
