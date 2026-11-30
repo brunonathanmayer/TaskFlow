@@ -1,6 +1,6 @@
 # Documentação do TaskFlow
 
-Esta pasta reúne os materiais de documentação do Projeto Integrador TaskFlow, desenvolvido no curso de Análise e Desenvolvimento de Sistemas do Centro Universitário FAI — UCEFF.
+Esta pasta reúne os materiais de documentação do Projeto Integrador TaskFlow, desenvolvido no curso de Análise e Desenvolvimento de Sistemas do Centro Universitário FAI - UCEFF.
 
 ## Relatório do Projeto Integrador
 
